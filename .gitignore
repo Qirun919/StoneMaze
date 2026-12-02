@@ -1,0 +1,20 @@
+# Unity 自动产生的，不上传
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.slnx
+.vscode/
+
+# 下载的素材（授权不允许公开分享）
+/Assets/BookHeadMonster/
+/Assets/BookHeadMonster.meta
+/Assets/Decrepit Dungeon LITE/
+/Assets/Decrepit Dungeon LITE.meta
+/Assets/Dogmage/
+/Assets/Dogmage.meta
