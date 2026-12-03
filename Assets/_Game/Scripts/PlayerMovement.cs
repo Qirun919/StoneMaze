@@ -4,16 +4,21 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
 
-    public float speed =5f;
+    // speed 
+    public float walkSpeed = 5f;
+    public float runSpeed = 7f;
+    // keyboard
     private CharacterController cc;
+    // mouse
     public float mouseSensitivity =0.1f;
     private float pitch = 0f;
     public Transform cameraTransform;
+    
 
    
     void Start()
     {
-       cc = GetComponent<CharacterController>();
+       cc = GetComponent<CharacterController>(); // get the controller from player
        Cursor.lockState = CursorLockMode.Locked; // lock mouse screen 
     }
 
@@ -21,6 +26,7 @@ public class PlayerMovement : MonoBehaviour
     {
         float Xdir = 0;
         float Zdir = 0;
+        float currentSpeed = 0;
 
         if (Keyboard.current.wKey.isPressed) {
             Zdir += 1;
@@ -34,10 +40,15 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed) {
             Xdir += 1;
         }
+        if (Keyboard.current.leftShiftKey.isPressed) {
+            currentSpeed =  runSpeed;
+        } else {
+            currentSpeed = walkSpeed;
+        }
 
         Vector3 moveDir = transform.forward * Zdir + transform.right * Xdir;
 
-        cc.Move(moveDir * speed * Time.deltaTime);
+        cc.Move(moveDir * currentSpeed * Time.deltaTime);
 
         // Mouse (x,y,z)
         // extra inside this got Yaw / Pitch / Roll 
