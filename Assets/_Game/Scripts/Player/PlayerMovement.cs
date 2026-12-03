@@ -25,6 +25,8 @@ public class PlayerMovement : MonoBehaviour
     public float crouchSpeed = 2f;
     private float standHigh = 1.7f;
     private float crouchHigh = 1f;
+    private float standBodyHeight = 2f;
+    private float crouchBodyHeight = 1.2f;
 
    
     void Start()
@@ -85,9 +87,13 @@ public class PlayerMovement : MonoBehaviour
         if (isCrouching) {
             currentSpeed = crouchSpeed;
             cameraTransform.localPosition = new Vector3(0,crouchHigh,0);
+            cc.height = crouchBodyHeight;
         } else if (!isCrouching) {
             cameraTransform.localPosition = new Vector3(0,standHigh,0);
+            cc.height = standBodyHeight;
         }
+
+        cc.center = new Vector3(0, cc.height/2, 0);
 
         
 
