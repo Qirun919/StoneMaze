@@ -14,6 +14,12 @@ public class PlayerMovement : MonoBehaviour
     private float pitch = 0f;
     public Transform cameraTransform;
     
+    //energy
+    public float maxEnergy = 100f;
+    public float energy = 100f;
+    public float everySecDrain = 10f;
+    public float everySecRefil = 10f;
+    private bool takeABreather = false;
 
    
     void Start()
@@ -40,11 +46,32 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed) {
             Xdir += 1;
         }
-        if (Keyboard.current.leftShiftKey.isPressed) {
+
+        // running
+        // bool to check move is true or not 
+        bool isMoving = (Xdir != 0) || (Zdir != 0); 
+
+        // if press left shift & move & got energy start running
+        // else normal walk
+        if (Keyboard.current.leftShiftKey.isPressed && isMoving && energy > 0 && takeABreather == false) {
             currentSpeed =  runSpeed;
+            energy -= everySecDrain * Time.deltaTime;
         } else {
             currentSpeed = walkSpeed;
+            energy += everySecRefil * Time.deltaTime;
         }
+
+        // using clamp to set the limit of the energy
+        energy = Mathf.Clamp(energy,0,maxEnergy);
+
+        // if the energy down to 0 takeABreather will be true and start walking and if over 80 it will go back to false and can start running
+        if (energy <=0 ) {
+            takeABreather = true;
+            currentSpeed = walkSpeed;
+        } else if (energy > 80) {
+            takeABreather = false;
+        }
+
 
         Vector3 moveDir = transform.forward * Zdir + transform.right * Xdir;
 
