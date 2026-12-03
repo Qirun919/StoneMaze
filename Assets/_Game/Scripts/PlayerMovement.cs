@@ -21,6 +21,11 @@ public class PlayerMovement : MonoBehaviour
     public float everySecRefil = 10f;
     private bool takeABreather = false;
 
+    // Crouching
+    public float crouchSpeed = 2f;
+    private float standHigh = 1.7f;
+    private float crouchHigh = 1f;
+
    
     void Start()
     {
@@ -51,9 +56,12 @@ public class PlayerMovement : MonoBehaviour
         // bool to check move is true or not 
         bool isMoving = (Xdir != 0) || (Zdir != 0); 
 
+        // crouching
+        bool isCrouching = (Keyboard.current.leftCtrlKey.isPressed);
+
         // if press left shift & move & got energy start running
         // else normal walk
-        if (Keyboard.current.leftShiftKey.isPressed && isMoving && energy > 0 && takeABreather == false) {
+        if (Keyboard.current.leftShiftKey.isPressed && isMoving && energy > 0 && takeABreather == false && isCrouching == false) {
             currentSpeed =  runSpeed;
             energy -= everySecDrain * Time.deltaTime;
         } else {
@@ -71,6 +79,17 @@ public class PlayerMovement : MonoBehaviour
         } else if (energy > 80) {
             takeABreather = false;
         }
+
+
+        // crouching
+        if (isCrouching) {
+            currentSpeed = crouchSpeed;
+            cameraTransform.localPosition = new Vector3(0,crouchHigh,0);
+        } else if (!isCrouching) {
+            cameraTransform.localPosition = new Vector3(0,standHigh,0);
+        }
+
+        
 
 
         Vector3 moveDir = transform.forward * Zdir + transform.right * Xdir;
