@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class MazeGenerator : MonoBehaviour {
 
@@ -13,6 +14,7 @@ public class MazeGenerator : MonoBehaviour {
 
     void Start() {
         CreateGrid();
+        DigMaze();
         BuildMaze();
         
     }
@@ -28,7 +30,55 @@ public class MazeGenerator : MonoBehaviour {
     }
 
     void DigMaze() {
-            
+        Stack<Vector2Int> stack = new Stack<Vector2Int>();
+
+        grid[0,0].isVisited = true;
+        stack.Push(new Vector2Int(0,0));
+
+        while (stack.Count > 0 ) {
+            Vector2Int current = stack.Peek();
+            int x = current.x;
+            int y = current.y;
+
+            List<Vector2Int> neighbors = new List<Vector2Int>();
+
+            if(x + 1 < width && !grid[x + 1, y].isVisited) {
+                neighbors.Add(new Vector2Int(x + 1, y));
+            }
+            if(x - 1 >= 0 && !grid[x - 1, y].isVisited) {
+                neighbors.Add(new Vector2Int(x - 1, y));
+            }
+            if(y + 1 < height && !grid[x, y + 1].isVisited) {
+                neighbors.Add(new Vector2Int(x, y + 1));
+            }
+            if(y - 1 >= 0  && !grid[x, y - 1].isVisited) {
+                neighbors.Add(new Vector2Int(x, y - 1));
+            }
+
+            if(neighbors.Count > 0) {
+                Vector2Int next = neighbors[Random.Range(0, neighbors.Count)];
+                if(next.x == x + 1) {
+                    grid[x,y].rightWall = false; // delete my wall
+                    grid[next.x, next.y].leftWall = false; // delete my neighbors wall
+                }
+                if(next.x == x - 1) {
+                    grid[x,y].leftWall = false;
+                    grid[next.x , next.y].rightWall = false;
+                }
+                if(next.y == y + 1) {
+                    grid[x,y].frontWall = false;
+                    grid[next.x, next.y].backWall = false;
+                }
+                if(next.y == y -1) {
+                    grid[x,y].backWall = false;
+                    grid[next.x, next.y].frontWall = false;
+                }
+                grid[next.x, next.y].isVisited = true;
+                stack.Push(next);
+            } else {
+                stack.Pop();
+            }
+        }
     }
 
     void BuildMaze() {
