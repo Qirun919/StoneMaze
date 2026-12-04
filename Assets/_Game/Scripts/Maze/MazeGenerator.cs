@@ -12,13 +12,30 @@ public class MazeGenerator : MonoBehaviour {
 
 
     void Start() {
+        CreateGrid();
+        BuildMaze();
+        
+    }
+
+
+    void CreateGrid() {
         grid = new MazeCell[width,height];
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 grid[x,y] = new MazeCell();
+            }
+        }
+    }
+
+    void DigMaze() {
+            
+    }
+
+    void BuildMaze() {
+        for (int x = 0; x < width; x++) {
+            for (int y =0; y < height; y++) {
                 Vector3 pos = new Vector3(x * cellSize , 0 , y * cellSize);
                 Instantiate(floorPrefab, pos, Quaternion.identity, transform);
-
                 float half = cellSize/2;
                 if (grid[x,y].leftWall) {
                     Instantiate(wallPrefab, pos + new Vector3(-half,0,0), Quaternion.identity, transform);
@@ -32,7 +49,7 @@ public class MazeGenerator : MonoBehaviour {
                 if (grid[x,y].backWall) {
                     Instantiate(wallPrefab, pos + new Vector3(0,0,-half), Quaternion.Euler(0,90,0), transform);
                 }
-            }
-        }
+             }
+         }
     }
 } 
