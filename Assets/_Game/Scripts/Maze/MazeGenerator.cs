@@ -8,6 +8,7 @@ public class MazeGenerator : MonoBehaviour {
 
     public float cellSize = 5.85f;
     public GameObject floorPrefab;
+    public GameObject wallPrefab;
 
 
     void Start() {
@@ -17,6 +18,20 @@ public class MazeGenerator : MonoBehaviour {
                 grid[x,y] = new MazeCell();
                 Vector3 pos = new Vector3(x * cellSize , 0 , y * cellSize);
                 Instantiate(floorPrefab, pos, Quaternion.identity, transform);
+
+                float half = cellSize/2;
+                if (grid[x,y].leftWall) {
+                    Instantiate(wallPrefab, pos + new Vector3(-half,0,0), Quaternion.identity, transform);
+                }
+                if (grid[x,y].rightWall) {
+                    Instantiate(wallPrefab, pos + new Vector3(half,0,0), Quaternion.identity, transform);
+                }  
+                if (grid[x,y].frontWall) {
+                    Instantiate(wallPrefab, pos + new Vector3(0,0,half), Quaternion.Euler(0,-90,0), transform);
+                }  
+                if (grid[x,y].backWall) {
+                    Instantiate(wallPrefab, pos + new Vector3(0,0,-half), Quaternion.Euler(0,90,0), transform);
+                }
             }
         }
     }
