@@ -5,11 +5,13 @@ public class MazeGenerator : MonoBehaviour {
 
     public int width=10;
     public int height=10;
+    public float roofHeight= 5.8f;
     MazeCell[,] grid; 
 
     public float cellSize = 5.85f;
     public GameObject floorPrefab;
     public GameObject wallPrefab;
+    public GameObject roofPrefab;
 
 
     void Start() {
@@ -86,6 +88,7 @@ public class MazeGenerator : MonoBehaviour {
             for (int y =0; y < height; y++) {
                 Vector3 pos = new Vector3(x * cellSize , 0 , y * cellSize);
                 Instantiate(floorPrefab, pos, Quaternion.identity, transform);
+                Instantiate(roofPrefab, pos + new Vector3(0, roofHeight, 0), Quaternion.identity, transform);
                 float half = cellSize/2;
                 if (grid[x,y].leftWall) {
                     Instantiate(wallPrefab, pos + new Vector3(-half,0,0), Quaternion.identity, transform);
